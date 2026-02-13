@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔥 Quiz Master Pro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+            <h1>🔥 Quiz Master</h1>
+            <div class="header-btns">
+                <button id="logoutBtn" class="hidden">Logout</button>
+                <button id="themeToggle">🌙</button>
+            </div>
+        </header>
+
+        <!-- Auth Section -->
+        <div id="authContainer" class="auth-card">
+            <div id="loginForm" class="auth-form">
+                <h2>Welcome Back!</h2>
+                <p>Login to start playing</p>
+                <input type="text" id="loginUser" placeholder="Username">
+                <input type="password" id="loginPass" placeholder="Password">
+                <button id="loginBtn">Login</button>
+                <p class="toggle-text">Don't have an account? <span id="toSignup">Sign Up</span></p>
+            </div>
+
+            <div id="signupForm" class="auth-form hidden">
+                <h2>Create Account</h2>
+                <p>Join the Quiz Master community</p>
+                <input type="text" id="signupUser" placeholder="Choose Username">
+                <input type="password" id="signupPass" placeholder="Choose Password">
+                <button id="signupBtn">Sign Up</button>
+                <p class="toggle-text">Already have an account? <span id="toLogin">Login</span></p>
+            </div>
+        </div>
+
+        <!-- Homepage / Topic Selection -->
+        <div class="topic-selection hidden">
+            <p>Select a topic and test your skills!</p>
+            <div class="topic-cards">
+                <div class="topic-card" data-topic="js">
+                    <div class="topic-icon">📜</div>
+                    <h3>JavaScript</h3>
+                </div>
+                <div class="topic-card" data-topic="html">
+                    <div class="topic-icon">🌐</div>
+                    <h3>HTML</h3>
+                </div>
+                <div class="topic-card" data-topic="css">
+                    <div class="topic-icon">🎨</div>
+                    <h3>CSS</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz Card -->
+        <div class="quiz-card hidden">
+            <div class="quiz-header">
+                <h2 id="quizTopic"></h2>
+                <div class="timer">
+                    <div id="timeBar"></div>
+                    <span id="timeText">20s</span>
+                </div>
+            </div>
+
+            <div id="questionCard">
+                <p id="questionText"></p>
+                <div id="options"></div>
+            </div>
+
+            <div class="quiz-controls">
+                <button id="prevBtn">Previous</button>
+                <button id="nextBtn">Next</button>
+                <button id="skipBtn">Skip</button>
+                <button id="homeBtn">🏠 Home</button>
+            </div>
+        </div>
+
+        <!-- End Screen -->
+        <div id="scoreCard" class="hidden">
+            <h2>🎉 Quiz Completed!</h2>
+            <p id="finalScore"></p>
+            <p id="accuracy"></p>
+            <p id="highScore"></p>
+            <button id="restartBtn">Restart Quiz</button>
+            <button id="homeBtnEnd">🏠 Home</button>
+        </div>
+
+    </div>
+
+    <!-- Firebase Compatibility Scripts (Works without local server) -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+
+    <!-- Main Script -->
+    <script src="script.js"></script>
+</body>
+
+</html>
